@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Core & Path | Crear Cuenta</title>
+  <link rel="icon" href="favicon.ico">
+  <style>
+    /* ------------------------------
+       ESTILO MODERNO - REGISTRO CORE & PATH
+       Inspirado en CRM Domótica (glassmorphism)
+    --------------------------------*/
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    :root {
+      --primary: #00b4d8;
+      --secondary: #0077b6;
+      --accent: #90e0ef;
+      --background: #0f2027;
+      --text: #f1f1f1;
+      --glass: rgba(255, 255, 255, 0.15);
+      --border: rgba(255, 255, 255, 0.25);
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      background: linear-gradient(120deg, #001219, #003459, #001219);
+      background-size: 400% 400%;
+      animation: gradientFlow 10s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--text);
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Tarjeta principal */
+    .register-container {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      box-shadow: 0 0 30px var(--shadow);
+      width: 420px;
+      padding: 50px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s ease;
+    }
+
+    .register-container:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 50px rgba(0, 180, 216, 0.3);
+    }
+
+    h2 {
+      font-size: 30px;
+      color: var(--accent);
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      display: block;
+      height: 3px;
+      width: 60px;
+      background: var(--primary);
+      margin: 10px auto 0;
+      border-radius: 3px;
+      animation: lineGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes lineGlow {
+      0%, 100% { box-shadow: 0 0 10px var(--accent); }
+      50% { box-shadow: 0 0 25px var(--accent); }
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    input {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s ease;
+    }
+
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    button {
+      padding: 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: 0.4s ease;
+      box-shadow: 0 0 15px rgba(0, 180, 216, 0.2);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(0, 180, 216, 0.5);
+    }
+
+    .toggle {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 15px;
+    }
+
+    .toggle a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .toggle a:hover {
+      color: var(--primary);
+      text-shadow: 0 0 10px var(--accent);
+    }
+
+    /* Decoración animada */
+    .register-container::before,
+    .register-container::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.4;
+      z-index: -1;
+    }
+
+    .register-container::before {
+      width: 200px;
+      height: 200px;
+      background: var(--primary);
+      top: -50px;
+      left: -70px;
+      animation: float1 8s ease-in-out infinite;
+    }
+
+    .register-container::after {
+      width: 180px;
+      height: 180px;
+      background: var(--accent);
+      bottom: -40px;
+      right: -50px;
+      animation: float2 9s ease-in-out infinite;
+    }
+
+    @keyframes float1 {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(15px); }
+    }
+
+    @keyframes float2 {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @media (max-width: 480px) {
+      .register-container {
+        width: 90%;
+        padding: 35px 25px;
+      }
+
+      h2 {
+        font-size: 26px;
+      }
+
+      button {
+        font-size: 14px;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="register-container">
+    <h2>Crear Cuenta</h2>
+    <form id="register-form">
+      <input type="text" id="register-name" name="name" placeholder="Nombre completo" required>
+      <input type="email" id="register-email" name="email" placeholder="Correo electrónico" required>
+      <input type="password" id="register-password" name="password" placeholder="Contraseña" required>
+      <input type="password" id="register-confirm" name="confirm" placeholder="Confirmar contraseña" required>
+      <button type="submit">Registrar</button>
+    </form>
+    <p class="toggle">¿Ya tienes cuenta? <a href="Inicio.html">Inicia sesión</a></p>
+  </div>
+
+  <script>
+    // Validación de contraseñas
+    document.getElementById("register-form").addEventListener("submit", function(e) {
+      const pass = document.getElementById("register-password").value;
+      const confirm = document.getElementById("register-confirm").value;
+      if (pass !== confirm) {
+        e.preventDefault();
+        alert("⚠️ Las contraseñas no coinciden. Intenta nuevamente.");
+      }
+    });
+  </script>
+</body>
+</html>
